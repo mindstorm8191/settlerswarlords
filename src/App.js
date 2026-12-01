@@ -25,7 +25,6 @@
        better
     2) Worker pathfinding is not working around solid objects. I am unsure how to manage in-tile objects while also dealing with floor status effects
     3) Terrain edits are still rather unstable. I need to figure out how to start generating terrains with height variations; I still don't know how
-    4) Something is up with tile indexing; the block type of branches is showing up as 3 on the client side, but it supposed to be 5 everywhere else.
 */
 
 // Lines count

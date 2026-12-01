@@ -389,7 +389,7 @@ export default function LoggersPost() {
                                         setInteractionState('clearBranches');
                                         game.mapInteracter = (event,tile) => {
                                             // First, see if this tile has branches in it
-                                            if(tile.show===3) {  // I'm not sure why this has to be 3, it should be 5
+                                            if(tile.show===5) {  // 5 is Tree Branches in minimapTiles
                                                 b.branchesClearList.push([tile.x,tile.y,tile.z]);
                                             }else{
                                                 console.log('Player did not select a branchs tile (show value='+ tile.show);

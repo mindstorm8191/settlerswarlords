@@ -138,6 +138,8 @@
         // s=slope. 0 if no slope, 1 if any kind of slope. The displayed slope type will depend on the slope / solid state of neighbors. This defaults to 0, and does not exist in every tile.
         
         // Convert the map to a flat array, to store it in the database. We can compute each tiles' location based on its array position
+        // Tree branches are stored by their slot in $localTileNames (which matches src/minimapTiles.js), so the client can tell them apart from bent grass
+        $branchTile = array_search('treebranches', $localTileNames);
         $flatMap = [];
         for($z=0; $z<=$chunkWidth-1; $z++) {
             for($y=0; $y<=$chunkWidth-1; $y++) {
@@ -148,15 +150,15 @@
                         case 'dirt':       array_push($flatMap, ['t'=>1, 'f'=>1, 'h'=>100]); break;
                         case 'bottomdirt': array_push($flatMap, ['t'=>1, 'f'=>2, 'h'=>100]); break;
                         case 'rock':       array_push($flatMap, ['t'=>2, 'f'=>2, 'h'=>100]); break;
-                        case 'treebranches': array_push($flatMap, ['t'=>3, 'f'=>3, 'h'=>100]); break;
+                        case 'treebranches': array_push($flatMap, ['t'=>$branchTile, 'f'=>$branchTile, 'h'=>100]); break;
                         case 'leaffloor':
                             // There's a 50/50 chance that any tile will also contain one rotten log
                             // Note that all leafy floor tiles will also contain tree branches (until cleared). These will take 3x as long to travel through
                             // Workers will be able to climb up & through tree branches, but take 6x as long as normal walking on the ground
                             if(rand(0,2)>1) {
-                                array_push($flatMap, ['t'=>3, 'f'=>11, 'h'=>100, 'i'=>[['name'=>'Rotten Log', 'amt'=>1]]]);
+                                array_push($flatMap, ['t'=>$branchTile, 'f'=>11, 'h'=>100, 'i'=>[['name'=>'Rotten Log', 'amt'=>1]]]);
                             }else{
-                                array_push($flatMap, ['t'=>3, 'f'=>11, 'h'=>100]);
+                                array_push($flatMap, ['t'=>$branchTile, 'f'=>11, 'h'=>100]);
                             }
                             
                         break;

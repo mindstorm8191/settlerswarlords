@@ -153,7 +153,7 @@
                             // There's a 50/50 chance that any tile will also contain one rotten log
                             // Note that all leafy floor tiles will also contain tree branches (until cleared). These will take 3x as long to travel through
                             // Workers will be able to climb up & through tree branches, but take 6x as long as normal walking on the ground
-                            if(rand(0,2)>1) {
+                            if(rand(0,1)===1) {
                                 array_push($flatMap, ['t'=>3, 'f'=>11, 'h'=>100, 'i'=>[['name'=>'Rotten Log', 'amt'=>1]]]);
                             }else{
                                 array_push($flatMap, ['t'=>3, 'f'=>11, 'h'=>100]);
